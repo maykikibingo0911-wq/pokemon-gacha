@@ -57,11 +57,49 @@
 .dex-panel .entry small{color:#806d53}
 .dex-panel .entry.locked{background:#f4f0e6;border-style:dashed}
 .dex-panel .entry img{width:80px;height:80px}
+
+body{background:#ead9b8;color:#493725;padding-bottom:96px}
+header{padding:18px 12px 10px;background:linear-gradient(180deg,#6e4c30,#8b6845);color:#fff7e8}
+header h1{color:#fff1d5;font-size:clamp(1.45rem,6vw,2.1rem);letter-spacing:.04em}
+header p{margin:5px 0 0;color:#f4e5c8;font-weight:700}
+main{max-width:760px;width:94%;margin:14px auto 24px}
+.panel{background:#fff9e9;border:2px solid #b99a6d;border-radius:18px;box-shadow:0 5px 0 #b49a72;padding:16px;margin:12px 0}
+.screen{display:none}.screen.active{display:block}
+.dex-panel{background:repeating-linear-gradient(0deg,#fffdf2 0,#fffdf2 31px,#e8dfc9 32px,#fffdf2 33px);border:3px solid #76583c;box-shadow:5px 6px 0 #4b392b;padding:14px 12px 20px}
+.dex-cover{background:#d9c39a;border-color:#76583c}
+.dex-panel .grid{grid-template-columns:repeat(3,minmax(0,1fr));margin-left:8px;gap:8px}
+.dex-panel .entry{padding:8px 4px;text-align:center;font-size:.78rem}
+.dex-panel .entry img{width:100%;height:76px;object-fit:contain}
+.dex-panel .entry small{font-size:.68rem;line-height:1.35;overflow-wrap:anywhere}
+.dex-panel:before{left:24px}
+.dex-message{margin-left:8px;font-size:.95rem;line-height:1.75}
+.dex-page-label{margin-left:8px}
+.dex-tools{margin:0;padding:13px;background:#f5ead1;border:1px dashed #9a7953;border-radius:12px}
+.dex-tools .actions{margin:8px 0 0}
+.dex-tools .actions button{flex:1 1 100%;font-size:.9rem}
+.adventure-panel{text-align:left;min-height:55vh;background:linear-gradient(#fffdf5,#f3e6c9);border:3px solid #9b7b51;box-shadow:5px 6px 0 #6d5236}
+.adventure-heading{font-size:1.35rem;font-weight:950;color:#65482d;border-bottom:2px solid #cbb58e;padding-bottom:10px}
+.adventure-panel>p{line-height:1.7;color:#715d43}
+.map-location{display:flex;align-items:center;gap:12px;padding:14px 10px;margin:12px 0;background:#fffaf0;border:1px solid #d3bd94;border-radius:13px}
+.map-location>span{font-size:2.2rem}.map-location div{flex:1;min-width:0}.map-location b,.map-location small{display:block}.map-location small{font-size:.78rem;color:#78664e;margin-top:4px;line-height:1.4}.map-location em{font-size:.7rem;color:#987a50;font-style:normal;white-space:nowrap}
+.empty-bag{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;min-height:230px;color:#795d3c}.empty-bag>span{font-size:4rem}.empty-bag{font-size:3rem}.empty-bag b{font-size:1rem}.empty-bag small{font-size:.85rem}
+.settings-note{margin-top:18px;padding:12px;background:#f4ecd9;border-radius:10px;color:#766247;font-size:.82rem;line-height:1.6}
+.bottom-nav{position:fixed;z-index:50;left:0;right:0;bottom:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:3px;padding:7px max(7px,env(safe-area-inset-right)) calc(7px + env(safe-area-inset-bottom)) max(7px,env(safe-area-inset-left));background:#f8edda;border-top:3px solid #9a7953;box-shadow:0 -4px 15px #49372522}
+.nav-item{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-width:0;padding:6px 2px;border:1px solid transparent;border-radius:11px;background:transparent;box-shadow:none;color:#6c563a}
+.nav-item span{font-size:1.35rem;line-height:1.2}.nav-item small{font-size:.68rem;font-weight:900;white-space:nowrap}
+.nav-item.active{background:#e8dfc5;border-color:#a28a5d;color:#3f5a2c;box-shadow:inset 0 0 0 1px #d4c39b}
+body.intro-active .bottom-nav{display:none}
+footer{padding-bottom:18px}
+@media(max-width:390px){.dex-panel .grid{grid-template-columns:repeat(2,minmax(0,1fr))}.nav-item small{font-size:.62rem}.nav-item span{font-size:1.2rem}}
 </style></head><body><header><h1>⚡ ポケモンガチャ！</h1><p>キミはどのポケモンに出会えるかな？</p></header><main>
 <section class="panel" id="intro"><div class="professor">👨‍🔬</div><h2 style="text-align:center">オーキド博士の研究所</h2><div id="intro-content"></div></section>
-<section class="panel"><div class="ball"></div><p>ボタンを押してポケモンをゲットしよう！</p><button id="spin">🎰 ガチャを回す！</button><div class="result" id="result"><div class="emoji" id="emoji">✨</div><img class="mon-art" id="monArt" alt="ポケモン"><div id="status"></div><div class="name" id="picked"></div><div id="types"></div><p id="message"></p></div></section>
-<section class="panel"><div class="stats"><div>ゲットした種類<strong id="unique">0 / 151</strong></div><div>ガチャ回数<strong id="pulls">0</strong></div><div>コンプリート率<strong id="rate">0%</strong></div></div></section>
-<section class="panel dex-panel"><div class="dex-cover"><div class="dex-kicker">ADVENTURER’S FIELD NOTES</div><h2>📖 冒険者のポケモン手帳</h2><p>〜 出会いと発見の記録 〜</p></div><div class="dex-message">旅の途中で出会ったポケモンを、この手帳に記録していこう！<br>まだ見ぬ仲間との出会いが、キミを待っている！</div><div class="dex-tools"><div class="dex-tools-title">🧭 冒険の記録を守る</div><p>新しい旅に出るときは、博士に記録を預けておこう。</p><div class="actions"><button id="backup">📜 記録を博士に預ける</button><button id="restore">🎒 記録を博士から受け取る</button><input id="file" type="file" accept="application/json" hidden><button id="clear">🕊️ 手帳をまっさらにする</button></div></div><div class="dex-page-label">これまでに出会ったポケモンたち</div><div class="grid" id="dex"></div></section></main><footer>ポケモンガチャ！</footer>
+<section class="screen" id="screen-gacha"><section class="panel"><div class="ball"></div><p>ボタンを押してポケモンをゲットしよう！</p><button id="spin">🎰 ガチャを回す！</button><div class="result" id="result"><div class="emoji" id="emoji">✨</div><img class="mon-art" id="monArt" alt="ポケモン"><div id="status"></div><div class="name" id="picked"></div><div id="types"></div><p id="message"></p></div></section>
+<section class="panel"><div class="stats"><div>ゲットした種類<strong id="unique">0 / 151</strong></div><div>ガチャ回数<strong id="pulls">0</strong></div><div>コンプリート率<strong id="rate">0%</strong></div></div></section></section>
+<section class="screen active" id="screen-handbook"><section class="panel dex-panel"><div class="dex-cover"><div class="dex-kicker">ADVENTURER’S FIELD NOTES</div><h2>📖 冒険者のポケモン手帳</h2><p>〜 出会いと発見の記録 〜</p></div><div class="dex-message">旅の途中で出会ったポケモンを、この手帳に記録していこう！<br>まだ見ぬ仲間との出会いが、キミを待っている！</div><div class="dex-page-label">これまでに出会ったポケモンたち</div><div class="grid" id="dex"></div></section>
+<section class="screen" id="screen-map"><section class="panel adventure-panel"><div class="adventure-heading">🗺️ 冒険マップ</div><p>博士が教えてくれた、最初の冒険エリアじゃ！</p><div class="map-location"><span>🌳</span><div><b>はじまりの森</b><small>草むらの向こうに、ポケモンの気配がする……</small></div><em>準備中</em></div><div class="map-location"><span>💧</span><div><b>みずべの洞窟</b><small>水の音が響く、不思議な洞窟。</small></div><em>準備中</em></div><div class="map-location"><span>🔥</span><div><b>ほのおの山</b><small>熱い風が吹き上がる険しい山。</small></div><em>準備中</em></div></section></section>
+<section class="screen" id="screen-items"><section class="panel adventure-panel"><div class="adventure-heading">🎒 もちもの</div><p>冒険で手に入れた道具をここで確認できるぞ。</p><div class="empty-bag">🎒<b>バッグはまだ空っぽじゃ。</b><small>これからの冒険で道具を集めていこう！</small></div></section></section>
+<section class="screen" id="screen-settings"><section class="panel adventure-panel"><div class="adventure-heading">⚙️ 冒険の設定</div><p>冒険の記録を大切に保管しておこう。</p><div class="dex-tools"><div class="dex-tools-title">📜 冒険の記録</div><p>端末を変えるときは、記録を博士に預けておくのじゃ。</p><div class="actions"><button id="backup">📜 記録を博士に預ける</button><button id="restore">🎒 記録を博士から受け取る</button><input id="file" type="file" accept="application/json" hidden><button id="clear">🕊️ 手帳をまっさらにする</button></div></div><div class="settings-note">この冒険の記録は、今使っているブラウザに保存されるぞ。</div></section></section>
+</main><nav class="bottom-nav" aria-label="冒険メニュー"><button class="nav-item active" data-screen="handbook"><span>📖</span><small>手帳</small></button><button class="nav-item" data-screen="gacha"><span>🔴</span><small>ガチャ</small></button><button class="nav-item" data-screen="map"><span>🗺️</span><small>冒険マップ</small></button><button class="nav-item" data-screen="items"><span>🎒</span><small>もちもの</small></button><button class="nav-item" data-screen="settings"><span>⚙️</span><small>設定</small></button></nav><footer>ポケモン冒険記</footer>
 <script>
 const pokemon=["フシギダネ","フシギソウ","フシギバナ","ヒトカゲ","リザード","リザードン","ゼニガメ","カメール","カメックス","キャタピー","トランセル","バタフリー","ビードル","コクーン","スピアー","ポッポ","ピジョン","ピジョット","コラッタ","ラッタ","オニスズメ","オニドリル","アーボ","アーボック","ピカチュウ","ライチュウ","サンド","サンドパン","ニドラン♀","ニドリーナ","ニドクイン","ニドラン♂","ニドリーノ","ニドキング","ピッピ","ピクシー","ロコン","キュウコン","プリン","プクリン","ズバット","ゴルバット","ナゾノクサ","クサイハナ","ラフレシア","パラス","パラセクト","コンパン","モルフォン","ディグダ","ダグトリオ","ニャース","ペルシアン","コダック","ゴルダック","マンキー","オコリザル","ガーディ","ウインディ","ニョロモ","ニョロゾ","ニョロボン","ケーシィ","ユンゲラー","フーディン","ワンリキー","ゴーリキー","カイリキー","マダツボミ","ウツドン","ウツボット","メノクラゲ","ドククラゲ","イシツブテ","ゴローン","ゴローニャ","ポニータ","ギャロップ","ヤドン","ヤドラン","コイル","レアコイル","カモネギ","ドードー","ドードリオ","パウワウ","ジュゴン","ベトベター","ベトベトン","シェルダー","パルシェン","ゴース","ゴースト","ゲンガー","イワーク","スリープ","スリーパー","クラブ","キングラー","ビリリダマ","マルマイン","タマタマ","ナッシー","カラカラ","ガラガラ","サワムラー","エビワラー","ベロリンガ","ドガース","マタドガス","サイホーン","サイドン","ラッキー","モンジャラ","ガルーラ","タッツー","シードラ","トサキント","アズマオウ","ヒトデマン","スターミー","バリヤード","ストライク","ルージュラ","エレブー","ブーバー","カイロス","ケンタロス","コイキング","ギャラドス","ラプラス","メタモン","イーブイ","シャワーズ","サンダース","ブースター","ポリゴン","オムナイト","オムスター","カブト","カブトプス","プテラ","カビゴン","フリーザー","サンダー","ファイヤー","ミニリュウ","ハクリュー","カイリュー","ミュウツー","ミュウ"];const typeData={"ほのお":"ヒトカゲ リザード リザードン ロコン キュウコン ガーディ ウインディ ポニータ ギャロップ ブーバー ファイヤー ブースター","みず":"ゼニガメ カメール カメックス ニョロモ ニョロゾ ニョロボン メノクラゲ ドククラゲ ヤドン ヤドラン シェルダー パルシェン クラブ キングラー タッツー シードラ トサキント アズマオウ ヒトデマン スターミー コイキング ギャラドス ラプラス オムナイト オムスター カブト カブトプス","くさ":"フシギダネ フシギソウ フシギバナ ナゾノクサ クサイハナ ラフレシア パラス パラセクト タマタマ ナッシー マダツボミ ウツドン ウツボット モンジャラ","でんき":"ピカチュウ ライチュウ コイル レアコイル ビリリダマ マルマイン エレブー サンダー サンダース","こおり":"ジュゴン ルージュラ フリーザー","かくとう":"マンキー オコリザル ワンリキー ゴーリキー カイリキー サワムラー エビワラー","どく":"アーボ アーボック ニドラン♀ ニドリーナ ニドクイン ニドラン♂ ニドリーノ ニドキング ズバット ゴルバット コンパン モルフォン ベトベター ベトベトン ゴース ゴースト ゲンガー ドガース マタドガス","じめん":"サンド サンドパン ディグダ ダグトリオ カラカラ ガラガラ サイホーン サイドン","いわ":"イシツブテ ゴローン ゴローニャ イワーク オムナイト オムスター カブト カブトプス プテラ","エスパー":"ケーシィ ユンゲラー フーディン スリープ スリーパー バリヤード ミュウツー ミュウ","むし":"キャタピー トランセル バタフリー ビードル コクーン スピアー パラス パラセクト コンパン モルフォン ストライク カイロス","ゴースト":"ゴース ゴースト ゲンガー","ドラゴン":"ミニリュウ ハクリュー カイリュー"};
 const typeKeys=Object.keys(typeData);
@@ -182,6 +220,7 @@ function showIntro(){
   opening();
 }
 
+document.querySelectorAll(".nav-item").forEach(btn=>btn.addEventListener("click",()=>{const target=btn.dataset.screen;document.querySelectorAll(".screen").forEach(s=>s.classList.toggle("active",s.id==="screen-"+target));document.querySelectorAll(".nav-item").forEach(n=>n.classList.toggle("active",n===btn));window.scrollTo({top:0,behavior:"smooth"});}));
 if("serviceWorker"in navigator&&location.protocol.startsWith("http"))addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));render();
 showIntro();
 </script></body></html>
