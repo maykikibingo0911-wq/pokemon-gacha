@@ -35,11 +35,33 @@
 .quiz-option:disabled{opacity:.65}.quiz-progress{text-align:center;font-weight:800;color:#a52a2a}
 .starter-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.starter-option{text-align:center;padding:8px}.starter-option img{width:100%;height:90px;object-fit:contain}.starter-option span{display:block}
 @media(max-width:420px){.starter-grid{grid-template-columns:1fr}.starter-option img{height:110px}}
+
+.dex-panel{position:relative;text-align:left;background:repeating-linear-gradient(0deg,#fffdf2 0,#fffdf2 31px,#e8dfc9 32px,#fffdf2 33px);border:4px solid #76583c;border-radius:18px 24px 20px 16px;box-shadow:8px 9px 0 #4b392b;padding:18px 14px 22px;overflow:hidden}
+.dex-panel:before{content:"";position:absolute;left:35px;top:0;bottom:0;width:2px;background:#d98d83;opacity:.55}
+.dex-cover{position:relative;text-align:center;background:#d9c39a;border:2px solid #76583c;border-radius:12px;padding:18px 10px;margin:0 0 16px 12px;box-shadow:inset 0 0 0 4px #ead9b8}
+.dex-kicker{font-size:.62rem;letter-spacing:2px;color:#76583c;font-weight:900}
+.dex-cover h2{margin:7px 0;color:#493725;font-size:clamp(1.25rem,5vw,1.8rem)}
+.dex-cover p{margin:0;color:#76583c;font-weight:800}
+.dex-message{margin:0 0 16px 14px;padding:12px 13px;color:#594a36;line-height:1.9;font-weight:700}
+.dex-tools{margin:0 0 18px 14px;padding:13px;background:#f5ead1;border:1px dashed #9a7953;border-radius:12px}
+.dex-tools-title{font-weight:900;color:#654a2e}
+.dex-tools p{margin:5px 0 10px;color:#715f49;font-size:.82rem;line-height:1.6}
+.dex-panel .actions{margin:0;gap:8px}
+.dex-panel .actions button{background:#fffaf0;border:2px solid #876b49;color:#60482f;box-shadow:0 3px #b59a75;font-size:.8rem;line-height:1.45;flex:1 1 145px}
+.dex-panel .actions button:last-of-type{background:#f4e1d8;color:#81564b}
+.dex-page-label{margin:8px 0 12px 14px;padding-bottom:7px;border-bottom:2px solid #b99b70;color:#654a2e;font-weight:900}
+.dex-panel .grid{margin-left:12px;gap:10px}
+.dex-panel .entry{background:#fffdf5;border:1px solid #cdbb98;border-radius:7px 12px 8px 7px;box-shadow:2px 3px 0 #d7c8aa;padding:10px 6px;min-width:0}
+.dex-panel .entry.got{background:#fff6d9;border:2px solid #c39a45}
+.dex-panel .entry b{color:#493725}
+.dex-panel .entry small{color:#806d53}
+.dex-panel .entry.locked{background:#f4f0e6;border-style:dashed}
+.dex-panel .entry img{width:80px;height:80px}
 </style></head><body><header><h1>⚡ ポケモンガチャ！</h1><p>キミはどのポケモンに出会えるかな？</p></header><main>
 <section class="panel" id="intro"><div class="professor">👨‍🔬</div><h2 style="text-align:center">オーキド博士の研究所</h2><div id="intro-content"></div></section>
 <section class="panel"><div class="ball"></div><p>ボタンを押してポケモンをゲットしよう！</p><button id="spin">🎰 ガチャを回す！</button><div class="result" id="result"><div class="emoji" id="emoji">✨</div><img class="mon-art" id="monArt" alt="ポケモン"><div id="status"></div><div class="name" id="picked"></div><div id="types"></div><p id="message"></p></div></section>
 <section class="panel"><div class="stats"><div>ゲットした種類<strong id="unique">0 / 151</strong></div><div>ガチャ回数<strong id="pulls">0</strong></div><div>コンプリート率<strong id="rate">0%</strong></div></div></section>
-<section class="panel"><h2>📖 ポケモン図鑑</h2><p class="note">出会ったポケモンたちとの思い出は、この図鑑に記録されていくぞ！大切な冒険の記録は、博士に預けておくこともできるぞ。</p><div class="actions"><button id="backup">📜 博士に冒険の記録を預ける</button><button id="restore">🎒 博士から記録を受け取る</button><input id="file" type="file" accept="application/json" hidden><button id="clear">🕊️ 図鑑を白紙に戻す</button></div><div class="grid" id="dex"></div></section></main><footer>ポケモンガチャ！</footer>
+<section class="panel dex-panel"><div class="dex-cover"><div class="dex-kicker">ADVENTURER’S FIELD NOTES</div><h2>📖 冒険者のポケモン手帳</h2><p>〜 出会いと発見の記録 〜</p></div><div class="dex-message">旅の途中で出会ったポケモンを、この手帳に記録していこう！<br>まだ見ぬ仲間との出会いが、キミを待っている！</div><div class="dex-tools"><div class="dex-tools-title">🧭 冒険の記録を守る</div><p>新しい旅に出るときは、博士に記録を預けておこう。</p><div class="actions"><button id="backup">📜 記録を博士に預ける</button><button id="restore">🎒 記録を博士から受け取る</button><input id="file" type="file" accept="application/json" hidden><button id="clear">🕊️ 手帳をまっさらにする</button></div></div><div class="dex-page-label">これまでに出会ったポケモンたち</div><div class="grid" id="dex"></div></section></main><footer>ポケモンガチャ！</footer>
 <script>
 const pokemon=["フシギダネ","フシギソウ","フシギバナ","ヒトカゲ","リザード","リザードン","ゼニガメ","カメール","カメックス","キャタピー","トランセル","バタフリー","ビードル","コクーン","スピアー","ポッポ","ピジョン","ピジョット","コラッタ","ラッタ","オニスズメ","オニドリル","アーボ","アーボック","ピカチュウ","ライチュウ","サンド","サンドパン","ニドラン♀","ニドリーナ","ニドクイン","ニドラン♂","ニドリーノ","ニドキング","ピッピ","ピクシー","ロコン","キュウコン","プリン","プクリン","ズバット","ゴルバット","ナゾノクサ","クサイハナ","ラフレシア","パラス","パラセクト","コンパン","モルフォン","ディグダ","ダグトリオ","ニャース","ペルシアン","コダック","ゴルダック","マンキー","オコリザル","ガーディ","ウインディ","ニョロモ","ニョロゾ","ニョロボン","ケーシィ","ユンゲラー","フーディン","ワンリキー","ゴーリキー","カイリキー","マダツボミ","ウツドン","ウツボット","メノクラゲ","ドククラゲ","イシツブテ","ゴローン","ゴローニャ","ポニータ","ギャロップ","ヤドン","ヤドラン","コイル","レアコイル","カモネギ","ドードー","ドードリオ","パウワウ","ジュゴン","ベトベター","ベトベトン","シェルダー","パルシェン","ゴース","ゴースト","ゲンガー","イワーク","スリープ","スリーパー","クラブ","キングラー","ビリリダマ","マルマイン","タマタマ","ナッシー","カラカラ","ガラガラ","サワムラー","エビワラー","ベロリンガ","ドガース","マタドガス","サイホーン","サイドン","ラッキー","モンジャラ","ガルーラ","タッツー","シードラ","トサキント","アズマオウ","ヒトデマン","スターミー","バリヤード","ストライク","ルージュラ","エレブー","ブーバー","カイロス","ケンタロス","コイキング","ギャラドス","ラプラス","メタモン","イーブイ","シャワーズ","サンダース","ブースター","ポリゴン","オムナイト","オムスター","カブト","カブトプス","プテラ","カビゴン","フリーザー","サンダー","ファイヤー","ミニリュウ","ハクリュー","カイリュー","ミュウツー","ミュウ"];const typeData={"ほのお":"ヒトカゲ リザード リザードン ロコン キュウコン ガーディ ウインディ ポニータ ギャロップ ブーバー ファイヤー ブースター","みず":"ゼニガメ カメール カメックス ニョロモ ニョロゾ ニョロボン メノクラゲ ドククラゲ ヤドン ヤドラン シェルダー パルシェン クラブ キングラー タッツー シードラ トサキント アズマオウ ヒトデマン スターミー コイキング ギャラドス ラプラス オムナイト オムスター カブト カブトプス","くさ":"フシギダネ フシギソウ フシギバナ ナゾノクサ クサイハナ ラフレシア パラス パラセクト タマタマ ナッシー マダツボミ ウツドン ウツボット モンジャラ","でんき":"ピカチュウ ライチュウ コイル レアコイル ビリリダマ マルマイン エレブー サンダー サンダース","こおり":"ジュゴン ルージュラ フリーザー","かくとう":"マンキー オコリザル ワンリキー ゴーリキー カイリキー サワムラー エビワラー","どく":"アーボ アーボック ニドラン♀ ニドリーナ ニドクイン ニドラン♂ ニドリーノ ニドキング ズバット ゴルバット コンパン モルフォン ベトベター ベトベトン ゴース ゴースト ゲンガー ドガース マタドガス","じめん":"サンド サンドパン ディグダ ダグトリオ カラカラ ガラガラ サイホーン サイドン","いわ":"イシツブテ ゴローン ゴローニャ イワーク オムナイト オムスター カブト カブトプス プテラ","エスパー":"ケーシィ ユンゲラー フーディン スリープ スリーパー バリヤード ミュウツー ミュウ","むし":"キャタピー トランセル バタフリー ビードル コクーン スピアー パラス パラセクト コンパン モルフォン ストライク カイロス","ゴースト":"ゴース ゴースト ゲンガー","ドラゴン":"ミニリュウ ハクリュー カイリュー"};
 const typeKeys=Object.keys(typeData);
